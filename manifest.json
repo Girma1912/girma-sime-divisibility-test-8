@@ -1,0 +1,24 @@
+
+{
+  "name": "Girma Sime Divisibility Test for 8",
+  "short_name": "Girma Sime",
+  "description": "Bilingual divisibility test for 8",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1565c0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
