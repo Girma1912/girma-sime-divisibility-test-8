@@ -12,4 +12,11 @@ function translate(){let w=W[L];for(let [id,k] of [["tag","tag"],["lbl","lbl"],[
 $("lang").onchange=e=>{L=e.target.value;translate()};
 function calc(){let raw=$("num").value.trim().replace(/[\s,]/g,""),w=W[L];if(!/^\d+$/.test(raw)){$("out").innerHTML='<p class="bad">'+w.bad+'</p>';return}let n=raw.replace(/^0+(?=\d)/,""),x=Number((n.length>3?n.slice(-3):n.padStart(3,"0"))),s=[x],i=0;while(x>=10&&i++<20){x=x-8*Math.floor(x/10);s.push(x)}let ok=x===0||x===8;$("out").innerHTML='<p class="'+(ok?'good':'bad')+'"><b>'+n+' '+(ok?w.yes:w.no)+'</b></p><b>'+w.steps+'</b>'+s.map((v,j)=>'<div class="step">'+(j+1)+'. '+v+'</div>').join('')+'<p><b>'+w.last+':</b> '+x+'</p>'}
 $("go").onclick=calc;$("num").onkeydown=e=>{if(e.key==="Enter")calc()};$("clear").onclick=()=>{$("num").value="";$("out").innerHTML=""};translate();
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log(error));
+  });
+}
 </script></body></html>
